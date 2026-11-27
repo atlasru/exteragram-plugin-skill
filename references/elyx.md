@@ -37,7 +37,7 @@ sdk_version: ">=1.4.5.3"
 
 Keep one concrete `BasePlugin` subclass in the entry module. Import helpers with paths such as `from features.render import ...`. Preserve the layout referenced by existing `refmap` entries. On migration from a single-file plugin, preserve its ID if valid. Elyx IDs use 2–32 ASCII letters, digits and underscores. If the existing ID is incompatible, agree on settings migration and test the upgrade on device. Move metadata to its own file and verify settings keys and enabled state.
 
-Set `strings`, `assets` and `wheels` when those directories exist. Keep version constraints as strings. Express plugin dependencies in `requires`, for example `"shared_plugin (2.1.0)": "https://…"`. The required plugin must be installed and enabled.
+Set `strings`, `assets` and `wheels` when those directories exist. Keep version constraints as strings. SDK 1.4.6.5 recognizes root `metainfo.yaml`, `metainfo.yml` or `metainfo.json` as a fallback and defaults `main` to root `main.py` when present. Keep explicit mappings for custom names and bytecode entry points. For manual ZIPs, include explicit directory entries for mapped `assets` and `wheels`, such as `res/` and `wheels/`, which the archive validator checks separately from their files. Express plugin dependencies in `requires`, for example `"shared_plugin (2.1.0)": "https://…"`. The required plugin must be installed, enabled and at or above the declared minimum.
 
 ## Imports and resources
 
@@ -45,7 +45,7 @@ Set `strings`, `assets` and `wheels` when those directories exist. Keep version 
 - Access assets by exact name with `assets["help.txt"]`, or by normalized stem when unique. For optional assets use `get_environment().get("assets")`. Choose an explicit read method such as `content_string()` or `content_bytes()`.
 - Put translations in `strings_<locale>.*`. Keep placeholder names consistent across languages. Lookup falls back from the selected locale to English and then to the key itself. Use named parameters, such as `strings("greeting", name=name)`. Metadata supports localized placeholders.
 - `elyx.settings` uses the current plugin ID and the same keys as settings rows. Read with `settings.get(key, default)` and write with `settings.set(key, value)`. Pass `reload_settings=True` when the open page's structure changes.
-- Declare PEP 508 requirements in `requirements`. Put bundled pure-Python wheels directly in `wheels`. Change the wheel version and filename when changing its contents because Elyx tracks extracted wheels by filename stem. Small helpers can be local Python packages.
+- Declare index dependencies in `requirements` as a comma-separated string. For example, `requirements: "requests>=2.31, packaging>=24"`. SDK 1.4.6.5 splits the string before passing dependencies to PIP, so verify complex requirements against the target parser. Put bundled pure-Python `.whl` files directly in the mapped `wheels` directory. In 1.4.6.5 the extraction key includes the filename stem and a content hash, and the importer searches the plugin directory before its own wheel roots. Bump the wheel version for releases and verify updates on older targets. Small helpers can be local Python packages.
 - Reload clears Elyx modules. Stop custom threads and listeners on unload and make settings migration safe to rerun.
 
 ## Build and iterate

@@ -25,7 +25,7 @@ py_compile.compile(
 )
 ```
 
-Use archive-relative paths as `dfile` for tracebacks and to keep developer paths out of code objects. Zip the staging contents with `refmap.*` at the archive root and name the result `.elyx` or `.eaf`.
+Use archive-relative paths as `dfile` for tracebacks and to keep developer paths out of code objects. Zip the staging contents with `refmap.*` at the archive root and name the result `.elyx` or `.eaf`. Include explicit directory entries for mapped `assets` and `wheels` as described in [Elyx](elyx.md). In SDK 1.4.6.5 the importer checks `.py` before `.pyc` for sibling modules and `__init__.py` before `__init__.pyc` within a package. Verify the archive contents before device testing so the test exercises the compiled copies.
 
 ## Release checks
 

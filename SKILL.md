@@ -6,7 +6,7 @@ description: Create, edit, debug, and package exteraGram plugins. Use for BasePl
 # exteraGram plugins
 
 1. Identify the format and preserve it unless the task calls for migration. A single-file `.plugin` is Python source with literal metadata and one `BasePlugin` subclass. An Elyx project has a root `refmap.*`. For DEX, find the build, entry point, and loader contract.
-2. Check the target exteraGram build, SDK and Android API level. The SDK introduction lists Python 3.11, Chaquopy v16, SDK 1.4.4.3 and exteraGram 12.5.1+. Account-bound helpers require SDK 1.4.5.0+, and the Elyx Quick Start example uses 1.4.5.3+. Verify symbols and Java signatures against the actual target.
+2. Check the target app build, installed SDK and Android API level. The inspected source is exteraGram 13.2.2 with bundled SDK 1.4.6.5, Python 3.11 and Chaquopy 17.0.2. Use the lowest versions that support the plugin's actual APIs. Use the [client source map](references/client-source.md) to verify Java overloads, hook call sites and differences between the Python and Elyx engines.
 3. Preserve the plugin ID, settings keys, menu IDs and dependency contracts. Make migrations safe to rerun and test with prior-version data. Bump the version when preparing an update.
 4. Register hooks on load and release plugin-owned resources on unload. Keep I/O off the Android UI thread. Use the account from the triggering event. Prefer public SDK APIs when they cover the operation.
 5. Check the final package. When a target device is available, test clean install, update, enable, disable, re-enable and the changed behavior. Report the artifact, target versions and which checks ran on device.
@@ -14,6 +14,7 @@ description: Create, edit, debug, and package exteraGram plugins. Use for BasePl
 ## References
 
 - [Python SDK](references/python-sdk.md) for metadata, lifecycle, UI, accounts and Java interop.
+- [Client source map](references/client-source.md) for finding Telegram classes, menu context keys and the host half of SDK APIs.
 - [Elyx](references/elyx.md) for project layout, imports, assets, localization and dependencies.
 - [Python bytecode](references/pyc.md) for ElyxBuilder, manual compilation and release checks.
 - [DEX and R8](references/dex.md) for Java/Kotlin release formats, loader contracts and keep rules.
